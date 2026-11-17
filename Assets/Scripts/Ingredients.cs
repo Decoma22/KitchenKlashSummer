@@ -9,7 +9,8 @@ public class Ingredients : MonoBehaviour, IInteractable
         World,
         Held,
         Placed,
-        Hovering
+        Hovering,
+        OnPlate
     }
 
     public IngredientState CurrentState { get; private set; } = IngredientState.World;
@@ -130,6 +131,17 @@ public class Ingredients : MonoBehaviour, IInteractable
         CurrentState = IngredientState.Placed;
     }
 
+    public bool AttachToPlate(Transform plateTransform)
+    {
+        if (plateTransform == null) return false;
+        if (CurrentState == IngredientState.OnPlate) return false;
+        if (CurrentSnapPoint != null) CurrentSnapPoint.Release(this);
+        player.ClearHeldIngredient(this);
+        DisablePhysics();
+        transform.SetParent(plateTransform, true);
+        CurrentState = IngredientState.OnPlate;
+        return true;
+    }
     private void DisablePhysics()
     {
         SetColliders(false);

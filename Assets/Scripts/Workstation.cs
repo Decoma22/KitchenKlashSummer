@@ -17,6 +17,8 @@ public class Workstation : MonoBehaviour, IInteractable
     [SerializeField] public Transform plate;
     [SerializeField] public Transform ingredient;
     [SerializeField] public Canvas screenCanvas;
+    [SerializeField] private Snappoint plateSnapPoint;
+    private Ingredients currentPlate;
 
     private CameraSwitch cameraSwitch;
     private Player player;
@@ -45,9 +47,34 @@ public class Workstation : MonoBehaviour, IInteractable
         cameraSwitch = FindFirstObjectByType<CameraSwitch>();
         player = FindFirstObjectByType<Player>();
         minigameManager = FindFirstObjectByType<MinigameManager>();
-      //  display = screenCanvas.GetComponentsInChildren<TextMeshPro>();
+        //  display = screenCanvas.GetComponentsInChildren<TextMeshPro>();
     }
 
+    private void Update()
+    {
+        if (miniType != GameHandler.MiniType.Plate) return;
+        if ((plateSnapPoint == null || cameraSwitch == null)) return;
+        if (cameraSwitch.CurrentWorkstation != this) return;
+        Ingredients occupant = plateSnapPoint.Occupant;
+        Ingredients placedPlate = null;
+        if (occupant != null && occupant.CurrentState == Ingredients.IngredientState.Placed && occupant.CompareTag("Plate"))
+        {
+            placedPlate = occupant;
+        }
+        if (placedPlate == currentPlate) return;
+        currentPlate = placedPlate;
+        if (currentPlate != null)
+        {
+            plate = currentPlate.transform;
+            RefreshMinigame();
+        }
+        else
+        {
+            plate = null;
+            if (minigameManager != null) minigameManager.StopMinigame();
+            MinigameActive = false;
+        }
+    }
     public void EnterWorkstation()
     {
         print("DEBUG: WORKSTATION INTERACTED");
@@ -91,7 +118,7 @@ public class Workstation : MonoBehaviour, IInteractable
             case GameHandler.MiniType.Chop:
                 return true;
             case GameHandler.MiniType.Plate:
-                return true;
+                return currentPlate != null;
             default: 
                 return false;
         }
