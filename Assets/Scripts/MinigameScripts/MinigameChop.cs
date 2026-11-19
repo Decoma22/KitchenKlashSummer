@@ -6,7 +6,7 @@ public class MinigameChop : MonoBehaviour
 {
     public IEnumerator Mini_Chop(Transform knife, Transform ingredient)
     {
-        print("chopping");
+       //DEBUG print("chopping");
         Vector3 lastMousePosition = Input.mousePosition;
         float slideRate = 0.001f;
        

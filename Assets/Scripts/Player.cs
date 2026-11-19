@@ -88,7 +88,7 @@ public class Player : MonoBehaviour
         if (HeldIngredient == ingredient)
         {
             HeldIngredient = null;
-            print("clearheldran");
+            //DEBUG print("clearheldran");
         }
     }
 }

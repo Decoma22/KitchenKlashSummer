@@ -15,7 +15,7 @@ public class Ingredients : MonoBehaviour, IInteractable
 
     public IngredientState CurrentState { get; private set; } = IngredientState.World;
     public Snappoint CurrentSnapPoint { get; internal set; }
-
+    public Snappoint LastSnapPoint { get; private set; }
     private Player player;
     private Rigidbody rb;
     private Transform newParent;
@@ -50,9 +50,9 @@ public class Ingredients : MonoBehaviour, IInteractable
     public void Interact()
     {
         if (CurrentState != IngredientState.World) return;
-            print("picked up");
+           //DEBUG print("picked up");
             HoldItem();
-            print(transform.position);
+          //DEBUG  print(transform.position);
 
             //TO-DO: Replace with event system
             if (worldSpaceCanvas != null)  worldSpaceCanvas.enabled = false;
@@ -63,7 +63,7 @@ public class Ingredients : MonoBehaviour, IInteractable
         if (!player.SetHeldIngredient(this)) return false;
         if (CurrentSnapPoint != null) CurrentSnapPoint.Release(this);
 
-        print("picked");
+       //DEBUG print("picked");
         transform.SetParent(newParent, true);
         DisablePhysics();
         transform.localPosition = Vector3.zero;
@@ -74,10 +74,10 @@ public class Ingredients : MonoBehaviour, IInteractable
 
     public void DropItem()
     {
-        print("trydrop");
+       //DEBUG print("trydrop");
        if (CurrentState != IngredientState.Held) return;
 
-        print("drop");
+       //DEBUG print("drop");
         RestorePhysics();
         transform.SetParent(originParent, true);
         player.ClearHeldIngredient(this);
@@ -103,6 +103,7 @@ public class Ingredients : MonoBehaviour, IInteractable
         transform.SetParent(target.transform, true);
         transform.SetPositionAndRotation(target.PlacePoint.position, target.PlacePoint.rotation);
         CurrentState = IngredientState.Placed;
+        LastSnapPoint = target;
         return true;
     }
 
@@ -142,6 +143,33 @@ public class Ingredients : MonoBehaviour, IInteractable
         CurrentState = IngredientState.OnPlate;
         return true;
     }
+
+    public bool DetachFromPlate()
+    {
+        if (CurrentState != IngredientState.OnPlate) return false;
+        transform.SetParent(originParent, true);
+        return true;
+    }
+
+    public bool ForcePlaceAt(Snappoint target)
+    {
+        if (target == null) return false;
+        if (target.Occupant != this)
+        {
+            if (!target.CanAccept(this)) return false;
+            Snappoint previous = CurrentSnapPoint;
+            if (previous != null) previous.Release(this);
+            target.Claim(this);
+        }
+
+        player.ClearHeldIngredient(this);
+        DisablePhysics();
+        transform.SetParent(target.transform, true);
+        transform.SetPositionAndRotation(target.PlacePoint.position, target.PlacePoint.rotation);
+        LastSnapPoint = target;
+        CurrentState = IngredientState.Placed;
+        return true;
+    }
     private void DisablePhysics()
     {
         SetColliders(false);
@@ -164,7 +192,7 @@ public class Ingredients : MonoBehaviour, IInteractable
 
     private void SetColliders(bool enabled)
     {
-        print(ingredientColliders);
+       //DEBUG print(ingredientColliders);
         foreach (Collider c in ingredientColliders)
         {
             if (c != null) c.enabled = enabled;
