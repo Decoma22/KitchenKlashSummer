@@ -148,6 +148,7 @@ public class Ingredients : MonoBehaviour, IInteractable
     {
         if (CurrentState != IngredientState.OnPlate) return false;
         transform.SetParent(originParent, true);
+        CurrentState = IngredientState.World;
         return true;
     }
 
