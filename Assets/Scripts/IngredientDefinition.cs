@@ -19,7 +19,9 @@ public class IngredientDefinition : ScriptableObject
     public float overcookRange = 0.5f;
     [Header("Resting after Cooking")]
     public float maxRestMultiplier = 3f;
-
+    [Header("Boiling")]
+    public float boilDoneSeconds = 10f;
+    public float boilOvercookSeconds = 25f;
     public float GoodStart => suggestedCookSeconds * (1f - goodTolerane);
     public float GoodEnd => suggestedCookSeconds * (1f + goodTolerane);
     public float OvercookSeconds => suggestedCookSeconds * overcookRange;
@@ -30,6 +32,8 @@ public class IngredientDefinition : ScriptableObject
         suggestedCookSeconds = Mathf.Max(1f, suggestedCookSeconds);
         goodTolerane = Mathf.Clamp(goodTolerane, 0.05f, 0.9f);
         overcookRange = Mathf.Max(0.1f, overcookRange);
+        boilDoneSeconds = Mathf.Max(1f, boilDoneSeconds);
+        boilOvercookSeconds = Mathf.Max(boilDoneSeconds + 1f, boilOvercookSeconds);
     }
 
 }
