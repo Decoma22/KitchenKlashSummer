@@ -8,6 +8,7 @@ public class Burner : MonoBehaviour
     [SerializeField] private Material offMaterial;
     [SerializeField] private Material onMaterial;
     [SerializeField] private bool startsOn = false;
+    [SerializeField] private AudioSource AudioSource;
 
     public bool IsOn { get; private set; }
 
@@ -28,6 +29,7 @@ public class Burner : MonoBehaviour
         if (burnerRenderer != null)
         {
             burnerRenderer.sharedMaterial = on ? onMaterial : offMaterial;
+         
         }
 
         Debug.Log(name + "burner" + (on ? "ON" : "OFF"), this);

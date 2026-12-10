@@ -4,10 +4,14 @@ using UnityEngine;
 
 public class Snappoint : MonoBehaviour
 {
+    public enum AcceptedType { Ingredient, Cookware, Plate, Both }
+
+    [SerializeField] private AcceptedType accepts = AcceptedType.Ingredient;
     [SerializeField] private Transform placePoint;
     [SerializeField] private GameObject targetMarker;
     [SerializeField] private float hoverHeight = 0.15f;
     [SerializeField] private Burner burner;
+    
     public Ingredients Occupant {  get; private set; }
     public bool IsFree => Occupant == null;
     public Transform PlacePoint => placePoint != null ? placePoint : transform;
@@ -16,6 +20,8 @@ public class Snappoint : MonoBehaviour
 
     private Collider[] clickColliders;
     private bool markerVisible;
+    private const string CookwareTag = "Cookware";
+    private const string PlateTag = "Plate";
 
     private void Awake()
     {
@@ -24,7 +30,16 @@ public class Snappoint : MonoBehaviour
     
     public bool CanAccept(Ingredients ingredient)
     {
-        return ingredient != null && Occupant == null;
+        if (ingredient == null || Occupant != null) return false;
+        bool isCookware = ingredient.CompareTag(CookwareTag);
+        bool isPlate = ingredient.CompareTag(PlateTag);
+        switch (accepts)
+        {
+            case AcceptedType.Cookware: return isCookware;
+            case AcceptedType.Ingredient: return !isCookware && !isPlate;
+            case AcceptedType.Plate: return isPlate;
+            default: return true;
+        }
     }
 
     public bool Claim(Ingredients ingredient)

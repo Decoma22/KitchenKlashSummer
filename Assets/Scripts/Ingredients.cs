@@ -26,6 +26,8 @@ public class Ingredients : MonoBehaviour, IInteractable
     private bool originalIsKinematic;
     //hard code patch for instructions TO-DO: Replace with event system
     [SerializeField] Canvas worldSpaceCanvas;
+    private AudioSource[] sources;
+  
 
     private void Start()
     {
@@ -33,6 +35,9 @@ public class Ingredients : MonoBehaviour, IInteractable
         rb = GetComponent<Rigidbody>();
         originParent = transform.parent;
         newParent = player.holdPoint;
+
+        sources = GetComponentsInChildren<AudioSource>();
+
 
         ingredientColliders = GetComponentsInChildren<Collider>();
         originalColliderStates = new bool[ingredientColliders.Length];
@@ -68,6 +73,7 @@ public class Ingredients : MonoBehaviour, IInteractable
         DisablePhysics();
         transform.localPosition = Vector3.zero;
         transform.localRotation = Quaternion.identity;
+        PlayPickUp(CurrentState == IngredientState.World);
         CurrentState = IngredientState.Held;
         return true;
     }
@@ -77,7 +83,8 @@ public class Ingredients : MonoBehaviour, IInteractable
        //DEBUG print("trydrop");
        if (CurrentState != IngredientState.Held) return;
 
-       //DEBUG print("drop");
+        //DEBUG print("drop");
+        PlayDrop();
         RestorePhysics();
         transform.SetParent(originParent, true);
         player.ClearHeldIngredient(this);
@@ -103,6 +110,7 @@ public class Ingredients : MonoBehaviour, IInteractable
         transform.SetParent(target.transform, true);
         transform.SetPositionAndRotation(target.PlacePoint.position, target.PlacePoint.rotation);
         CurrentState = IngredientState.Placed;
+        PlayPlace();
         LastSnapPoint = target;
         return true;
     }
@@ -120,6 +128,7 @@ public class Ingredients : MonoBehaviour, IInteractable
     public bool TakeFromHover()
     {
         if (CurrentState != IngredientState.Hovering) return false;
+        PlayTakeFromHover();
         return HoldItem();
     }
 
@@ -206,5 +215,18 @@ public class Ingredients : MonoBehaviour, IInteractable
         {
             if (ingredientColliders[i] != null) ingredientColliders[i].enabled = originalColliderStates[i];
         }
+    }
+
+
+
+    public void PlayPickUp(bool fromWorld) { PlayAudio(fromWorld ? 0 : 4); }
+    public void PlayDrop() {  PlayAudio(1); }
+    public void PlayPlace() { PlayAudio(2); }
+    public void PlayTakeFromHover() { PlayAudio(3); }
+
+    private void PlayAudio(int index)
+    {
+        if (sources == null || index >= sources.Length) return;
+        sources[index].Play();
     }
 }

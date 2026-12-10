@@ -6,6 +6,7 @@ public class FoodProgress : MonoBehaviour
 {
     [SerializeField] private IngredientDefinition definition;
     [SerializeField] private IngredientRecord record = new IngredientRecord();
+    [SerializeField] private AudioSource audioSource;
 
     [Header("Display only")]
     [SerializeField] private CookState shownState;
@@ -29,6 +30,8 @@ public class FoodProgress : MonoBehaviour
         if (ingredient == null) return;
 
         bool heated = ingredient.CurrentState == Ingredients.IngredientState.Placed && ingredient.CurrentSnapPoint != null && ingredient.CurrentSnapPoint.IsHeated;
+
+        if (audioSource != null) audioSource.mute = !heated;
 
         if (heated) AddCookSeconds(Time.deltaTime);
         if (State != lastLoggedState)

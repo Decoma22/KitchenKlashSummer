@@ -79,6 +79,7 @@ public class Player : MonoBehaviour
     public bool SetHeldIngredient(Ingredients ingredient)
     {
         if (ingredient == null) return false;
+        if (HeldIngredient != null && HeldIngredient != ingredient) return false;
         HeldIngredient = ingredient;
         return true;
     }
