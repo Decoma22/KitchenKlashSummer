@@ -20,10 +20,8 @@ public class FloatText : MonoBehaviour
 
     void Update()
     {
-
         transform.rotation = Quaternion.LookRotation(transform.position - mainCam.transform.position);
         transform.position = origin.position - offset;
-        
     }
     public void InstructStepUp()
     {

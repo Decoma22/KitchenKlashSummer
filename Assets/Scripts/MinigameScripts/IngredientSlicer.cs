@@ -7,6 +7,9 @@ public class IngredientSlicer : MonoBehaviour
     [SerializeField] private Material capMaterial;
     [SerializeField] private float seperationGap = 0.02f;
 
+    private Transform root;
+    private Transform Root => root != null ? root : transform;
+
     private struct Vert
     {
         public Vector3 p;
@@ -148,16 +151,34 @@ public class IngredientSlicer : MonoBehaviour
         for (int i = 0; i < subCount;i++) newMats[i] = oldMats[Mathf.Min(i, oldMats.Length - 1)];
         newMats[capSub] = capMaterial != null ? capMaterial : oldMats[0];
 
-        GameObject clone = Instantiate(gameObject, transform.parent);
-        clone.name = gameObject.name + "_slice";
-        ApplyMesh(clone, BuildMesh(neg, "SliceNeg"), newMats);
-        ApplyMesh(gameObject, BuildMesh(pos, "SlicePos"), newMats);
+        Vector3 localPush = n * (seperationGap * 0.5f / Mathf.Max(0.0001f, transform.lossyScale.x));
 
-        Vector3 push = worldNormal.normalized * (seperationGap * 0.5f);
-        transform.position += push;
-        clone.transform.position -= push;
+        GameObject piece = new GameObject(Root.name + "_piece");
+        piece.layer = gameObject.layer;
+        Transform pieceT = piece.transform;
+        pieceT.SetParent(Root, false);
+        if (transform != Root)
+        {
+            pieceT.localPosition = transform.localPosition;
+            pieceT.localRotation = transform.localRotation;
+            pieceT.localScale = transform.localScale;
+        }
+        piece.AddComponent<MeshFilter>().sharedMesh = BuildMesh(neg, "SliceNeg", -localPush);
+        MeshRenderer pieceRenderer = piece.AddComponent<MeshRenderer>();
+        pieceRenderer.sharedMaterials = newMats;
+        pieceRenderer.shadowCastingMode = mr.shadowCastingMode;
+        pieceRenderer.receiveShadows = mr.receiveShadows;
+
+        IngredientSlicer pieceSlicer = piece.AddComponent<IngredientSlicer>();
+        pieceSlicer.capMaterial = capMaterial;
+        pieceSlicer.seperationGap = seperationGap;
+        pieceSlicer.root = Root;
+
+        mf.sharedMesh = BuildMesh(pos, "SlicePos", localPush);
+        mr.sharedMaterials = newMats;
+
         positivePiece = gameObject;
-        negativePiece = clone;
+        negativePiece = piece;
         return true;
     }
 
@@ -165,7 +186,7 @@ public class IngredientSlicer : MonoBehaviour
     {
         Vert v;
         v.p = Vector3.Lerp(a.p, b.p, t);
-        v.n = Vector3.Lerp(a.n, b.n, t);
+        v.n = Vector3.Lerp(a.n, b.n, t).normalized;
         v.uv = Vector2.Lerp(a.uv, b.uv, t);
         return v;
     }
@@ -191,12 +212,16 @@ public class IngredientSlicer : MonoBehaviour
         return v;
     }
 
-    private static Mesh BuildMesh(MeshSide s, string meshName)
+    private static Mesh BuildMesh(MeshSide s, string meshName, Vector3 offset)
     {
         Mesh m = new Mesh();
         m.name = meshName;
         m.indexFormat = s.verts.Count > 65000 ? UnityEngine.Rendering.IndexFormat.UInt32 : UnityEngine.Rendering.IndexFormat.UInt16;
-        m.SetVertices(s.verts);
+        
+        List<Vector3> shifted = new List<Vector3>(s.verts.Count);
+        foreach (Vector3 v in s.verts) shifted.Add(v + offset);
+
+        m.SetVertices(shifted);
         m.SetNormals(s.normals);
         m.SetUVs(0, s.uvs);
         m.subMeshCount = s.tris.Length;
@@ -204,17 +229,7 @@ public class IngredientSlicer : MonoBehaviour
         m.RecalculateBounds();
         return m;
     }
-    private static void ApplyMesh(GameObject go, Mesh mesh, Material[] mats)
-    {
-        go.GetComponent<MeshFilter>().sharedMesh = mesh;
-        go.GetComponent<MeshRenderer>().sharedMaterials = mats;
-        MeshCollider mc = go.GetComponent<MeshCollider>();
-        if (mc != null)
-        {
-            mc.sharedMesh = mesh;
-            mc.convex = true;
-        }
-    }
+
     [ContextMenu("Test Slice Down The Middle")]
     private void TestSlice()
     {

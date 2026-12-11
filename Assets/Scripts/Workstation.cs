@@ -18,6 +18,7 @@ public class Workstation : MonoBehaviour, IInteractable
     [SerializeField] public Transform ingredient;
     [SerializeField] public Canvas screenCanvas;
     [SerializeField] private Snappoint plateSnapPoint;
+    [SerializeField] private ScoringSystem scoringSystem;
     private Ingredients currentPlate;
 
     private CameraSwitch cameraSwitch;

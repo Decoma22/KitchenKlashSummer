@@ -7,6 +7,7 @@ public class MinigameChop : MonoBehaviour
 {
     [SerializeField] private Collider chopBoard;
     [SerializeField] private Collider knifeBlade;
+    [SerializeField] private Snappoint chopSnapPoint;
     [SerializeField] private float liftMin = 0.05f;
     [SerializeField] private float sliceMin = 0.02f;
     
@@ -30,11 +31,11 @@ public class MinigameChop : MonoBehaviour
         Collider blade = knifeBlade != null ? knifeBlade : knife.GetComponentInChildren<Collider>();
         if (blade == null) Debug.LogWarning("MinigameChop: no knife", this);
         if (chopBoard == null) Debug.LogWarning("MinigameChop: no board", this);
+        if (chopSnapPoint == null) Debug.LogWarning("MinigameChop: snap empty", this);
 
-        pieces.RemoveAll(p => p == null);
-        IngredientSlicer first = ingredient != null ? ingredient.GetComponentInChildren<IngredientSlicer>() : null;
-        if (first == null) pieces.Clear();
-        else if (!pieces.Contains(first)) { pieces.Clear(); pieces.Add(first); }
+        
+        Transform activeIng = null;
+        Transform lastIng = null;
 
         bool cutReady = true;
         float cutY = 0f;
@@ -44,6 +45,14 @@ public class MinigameChop : MonoBehaviour
 
             while (true)
             {
+
+            activeIng = FindActiveIngredient(ingredient);
+            if (activeIng != lastIng)
+            {
+                lastIng = activeIng;
+                RefreshPieces(activeIng);
+            }
+
             Physics.SyncTransforms();
             float lowestY = knifeFallbackBottomY;
             if (blade != null && chopBoard != null)
@@ -76,7 +85,7 @@ public class MinigameChop : MonoBehaviour
             //Debug print("Touching" + touching);
             if (touching && cutReady)
             {
-                TryCut(blade);
+                if (activeIng != null) TryCut(blade);
                 cutReady = false;
                 cutY = knife.position.y;
             }
@@ -89,24 +98,65 @@ public class MinigameChop : MonoBehaviour
             {
                 float moveX = -slideRate;
 
-                SlideIngredient(ingredient, moveX);
+                if (activeIng != null) SlideIngredient(ingredient, blade, moveX);
             }
                 if (Input.GetKey(KeyCode.D))
                 {
                 float moveX = slideRate;
-                SlideIngredient(ingredient, moveX);
+                if (activeIng != null) SlideIngredient(ingredient, blade, moveX);
                 }
 
                 yield return null;
             }  
     }
-    private void SlideIngredient(Transform ingredient, float moveX)
+
+    private Transform FindActiveIngredient(Transform fallback)
     {
-        Vector3 pos = ingredient.position;
-        float oldX = pos.x;
-        pos.x = Mathf.Clamp(pos.x + moveX, -6.85f, -6.3f);
-        ingredient.position = pos;
-        float delta = pos.x - oldX; 
+        if (chopSnapPoint == null) return fallback;
+        Ingredients occupant = chopSnapPoint.Occupant;
+        if (occupant != null && occupant.CurrentState == Ingredients.IngredientState.Placed) return occupant.transform;
+        return null;
+    }
+    private void RefreshPieces(Transform active)
+    {
+        pieces.RemoveAll(p => p == null);
+        if (active == null) return;
+        IngredientSlicer first = active.GetComponentInChildren<IngredientSlicer>();
+        if (first == null) pieces.Clear();
+        else if (!pieces.Contains(first)) { pieces.Clear(); pieces.Add(first); }
+    }
+
+    private bool TryGetIngredientBounds(Transform ing, out Bounds combined)
+    {
+        combined = new Bounds();
+        bool found = false;
+        foreach (IngredientSlicer piece in pieces)
+        {
+            if (piece == null) continue;
+            Renderer rend = piece.GetComponent<Renderer>();
+            if (rend == null) continue;
+            if (!found) { combined = rend.bounds; found = true; }
+            else combined.Encapsulate(rend.bounds);
+        }
+        if (found) return true;
+        foreach(Renderer rend in ing.GetComponentsInChildren<Renderer>())
+        {
+            if (!found) { combined = rend.bounds; found = true; }
+            else combined.Encapsulate(rend.bounds);
+        }
+        return found;
+    }
+    private void SlideIngredient(Transform ingredient, Collider blade, float moveX)
+    {
+        float delta = moveX;
+        if (blade != null && TryGetIngredientBounds(ingredient, out Bounds b))
+        {
+            float bladeX = blade.bounds.center.x;
+            if (delta > 0f && b.min.x + delta > bladeX) delta = Mathf.Max(0f, bladeX - b.min.x);
+            if (delta < 0f && b.max.x + delta > bladeX) delta = Mathf.Min(0f, bladeX - b.max.x);
+        }
+
+        ingredient.position += Vector3.right * delta;
         foreach (IngredientSlicer piece in pieces)
         {
             if (piece == null || piece.transform == ingredient) continue;
