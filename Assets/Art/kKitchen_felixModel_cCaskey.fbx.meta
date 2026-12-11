@@ -16,7 +16,8 @@ ModelImporter:
     optimizeGameObjects: 0
     removeConstantScaleCurves: 0
     motionNodeName: 
-    rigImportErrors: 
+    rigImportErrors: "Invalid Avatar Rig Configuration. Missing or invalid transform:\n\tRequired
+      human bone 'LeftLowerLeg' not found\n"
     rigImportWarnings: 
     animationImportErrors: 
     animationImportWarnings: 
@@ -24,7 +25,7 @@ ModelImporter:
     animationDoRetargetingWarnings: 0
     importAnimatedCustomProperties: 0
     importConstraints: 0
-    animationCompression: 3
+    animationCompression: 1
     animationRotationError: 0.5
     animationPositionError: 0.5
     animationScaleError: 0.5
@@ -82,7 +83,147 @@ ModelImporter:
   humanDescription:
     serializedVersion: 3
     human: []
-    skeleton: []
+    skeleton:
+    - name: kKitchen_felixModel_cCaskey(Clone)
+      parentName: 
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: hair
+      parentName: kKitchen_felixModel_cCaskey(Clone)
+      position: {x: -0, y: 2.183435, z: -0.00054891105}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: hairstrand01
+      parentName: hair
+      position: {x: -0.21963526, y: 0.15916115, z: 0.15058275}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: hairstrand02
+      parentName: hair
+      position: {x: -0.16374819, y: 0.17403732, z: 0.20717956}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: hairstrand03
+      parentName: hair
+      position: {x: -0.07784944, y: 0.17851558, z: 0.23203605}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: hairstrand04
+      parentName: hair
+      position: {x: 0.16374819, y: 0.17403732, z: 0.20717956}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: hairstrand05
+      parentName: hair
+      position: {x: 0.21963526, y: 0.15916115, z: 0.15058275}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: hairstrand06
+      parentName: hair
+      position: {x: -0.23299824, y: 0.16172625, z: -0.006102645}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: hairstrand07
+      parentName: hair
+      position: {x: -0.2120476, y: -0.0022088343, z: -0.17096896}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: hairstrand08
+      parentName: hair
+      position: {x: -0.13377962, y: 0.013288563, z: -0.23085769}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: hairstrand09
+      parentName: hair
+      position: {x: 0.13377962, y: 0.013288563, z: -0.23085769}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: hairstrand10
+      parentName: hair
+      position: {x: 0.21202435, y: -0.00028489178, z: -0.1711554}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: hairstrand11
+      parentName: hair
+      position: {x: 0.23299824, y: 0.16172625, z: -0.006102645}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: hairstrand12
+      parentName: hair
+      position: {x: -0.0051920232, y: 0.004286355, z: -0.23152357}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: hairstrand13
+      parentName: hair
+      position: {x: 0.07784944, y: 0.17851558, z: 0.23203605}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: hairstrand14
+      parentName: hair
+      position: {x: -0.41655093, y: 0.10244605, z: -0.11994373}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: hairstrand15
+      parentName: hair
+      position: {x: 0.41655093, y: 0.10244605, z: -0.11994373}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: hairstrand16
+      parentName: hair
+      position: {x: 0.39619416, y: -0.010057191, z: -0.00783151}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: hairstrand17
+      parentName: hair
+      position: {x: -0.16176878, y: 0.0015304273, z: -0.20299317}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: hairstrand18
+      parentName: hair
+      position: {x: 0.15820831, y: 0.0015304273, z: -0.20513251}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: hairstrand19
+      parentName: hair
+      position: {x: -0.39619416, y: -0.010057191, z: -0.00783151}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: apron
+      parentName: kKitchen_felixModel_cCaskey(Clone)
+      position: {x: 0.0015359162, y: 1.1580188, z: 0.055518195}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: hat
+      parentName: kKitchen_felixModel_cCaskey(Clone)
+      position: {x: 0.0012810956, y: 2.6461816, z: -0.14503}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: pCylinder1
+      parentName: hat
+      position: {x: -0.0012811123, y: -0.094200894, z: 0.034920644}
+      rotation: {x: -0.12718013, y: 0, z: -0, w: 0.99187964}
+      scale: {x: 1.4026104, y: 0.6157185, z: 1.4026104}
+    - name: pCube1
+      parentName: hat
+      position: {x: 6.2450043e-18, y: 0.05264058, z: 2.2204459e-17}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1.1408814, y: 1.1408814, z: 1.1408814}
+    - name: BODY
+      parentName: kKitchen_felixModel_cCaskey(Clone)
+      position: {x: -0, y: 1.2653874, z: 0.038205978}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ear_L
+      parentName: kKitchen_felixModel_cCaskey(Clone)
+      position: {x: -0.3500571, y: 1.9797702, z: -0.09262048}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ear_R
+      parentName: kKitchen_felixModel_cCaskey(Clone)
+      position: {x: 0.3500571, y: 1.9797702, z: -0.09262048}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
     armTwist: 0.5
     foreArmTwist: 0.5
     upperLegTwist: 0.5
@@ -93,13 +234,13 @@ ModelImporter:
     globalScale: 20
     rootMotionBoneName: 
     hasTranslationDoF: 0
-    hasExtraRoot: 1
+    hasExtraRoot: 0
     skeletonHasParents: 1
   lastHumanDescriptionAvatarSource: {instanceID: 0}
   autoGenerateAvatarMappingIfUnspecified: 1
-  animationType: 3
+  animationType: 2
   humanoidOversampling: 1
-  avatarSetup: 1
+  avatarSetup: 0
   addHumanoidExtraRootOnlyWhenUsingAvatar: 1
   importBlendShapeDeformPercent: 1
   remapMaterialsIfMaterialImportModeIsNone: 0
