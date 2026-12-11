@@ -35,7 +35,6 @@ public class Ingredients : MonoBehaviour, IInteractable
         rb = GetComponent<Rigidbody>();
         originParent = transform.parent;
         newParent = player.holdPoint;
-
         sources = GetComponentsInChildren<AudioSource>();
 
 
@@ -65,7 +64,12 @@ public class Ingredients : MonoBehaviour, IInteractable
 
     private bool HoldItem()
     {
-        if (!player.SetHeldIngredient(this)) return false;
+        if (!player.SetHeldIngredient(this))
+        {
+            if (ErrorNotifications.Instance != null) ErrorNotifications.Instance.TooMany();
+            Debug.Log("yah nah");
+            return false;
+        }
         if (CurrentSnapPoint != null) CurrentSnapPoint.Release(this);
 
        //DEBUG print("picked");

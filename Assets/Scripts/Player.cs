@@ -10,10 +10,13 @@ public class Player : MonoBehaviour
     [SerializeField] public Transform holdPoint;
     public Ingredients HeldIngredient {  get; private set; }
     private CameraSwitch cameraSwitch;
+    private Rigidbody rb;
+    private Vector3 moveDir;
 
     private void Start()
     {
         cameraSwitch = FindAnyObjectByType<CameraSwitch>();
+        rb = GetComponent<Rigidbody>();
     }
 
     private void Update()
@@ -22,7 +25,19 @@ public class Player : MonoBehaviour
         {
             Evaluate_Movement();
         }
+        else
+        {
+            moveDir = Vector3.zero;
+        }
         
+    }
+
+    private void FixedUpdate()
+    {
+        Vector3 targetVelocity = moveDir * moveSpeed;
+        targetVelocity.y = rb.velocity.y;
+        rb.velocity = targetVelocity;
+        rb.angularVelocity = Vector3.zero;
     }
 
     private void Evaluate_Movement()
@@ -44,19 +59,9 @@ public class Player : MonoBehaviour
         {
             inputVector.x = +1;
         }
-        //TO-DO: Remove Cruft
-        //if moving diagonally the combined inputs (1,1) is more than (0,1), so normalize
         inputVector = inputVector.normalized;
-        //converts input vector into a vector3 since position is vector3
-        Vector3 moveDir = new Vector3(inputVector.x, 0f, inputVector.y);
-        //Time.deltaTime is the number of seconds since last frame, makes move framerate independent
-        transform.position += moveDir * moveSpeed * Time.deltaTime;
-
-        //returns a normalized vector that reps the blue axis of the object
-        //a slerp is a lerp used for rotation/spherical
-        //slerp takes the current, new, and t (t beingover time it will go between the first two)
+        moveDir = new Vector3(inputVector.x, 0f, inputVector.y);
         float rotateSpeed = 15f;
-        // Only rotate if the player is actually moving
         if (moveDir != Vector3.zero)
         {
             transform.forward = Vector3.Slerp(
